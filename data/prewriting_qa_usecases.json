@@ -1,0 +1,207 @@
+[
+  {
+    "id": "TC_001",
+    "use_case": "Prose Gen",
+    "timeline_position": 3.0041,
+    "context_summary": "Victor Frankenstein is preparing to leave Geneva for the University of Ingolstadt. His mother, Caroline Beaufort, has recently died of scarlet fever, and Elizabeth has taken over the household duties.",
+    "user_prompt": "Write a scene where Victor Frankenstein says his final goodbyes to his Father, Elizabeth, and Henry Clerval at the carriage before embarking on his journey to the University of Ingolstadt.",
+    "expected_scene_brief": {
+      "target_timeline": 3.0041,
+      "active_entities": {
+        "characters": ["Narrator", "Father", "Elizabeth", "Henry Clerval"],
+        "locations": ["Geneva"],
+        "items": []
+      },
+      "continuity_anchors": [
+        "Timeline 3.0039: Mother died after speaking to Elizabeth and the narrator.",
+        "Timeline 3.0041: Henry Clerval spent the last evening with the Narrator."
+      ],
+      "spatial_constraints": "All characters are co-located in Geneva. Carriage is present for departure.",
+      "stylistic_steering": {
+        "target_tension": 0.5,
+        "tone": "melancholic, focused on duty and family sorrow"
+      }
+    },
+    "expected_output_focus": "The generated prose must show Victor boarding the carriage, saying farewell to Clerval, Elizabeth, and his Father, and referencing the recent sorrow of their mother's passing without showing him arrive at Ingolstadt yet."
+  },
+  {
+    "id": "TC_002",
+    "use_case": "Prose Gen",
+    "timeline_position": 11.0129,
+    "context_summary": "Frankenstein's Creature is wandering in the woods. He is cold and hungry, and has just discovered a small, deserted shepherd's hut.",
+    "user_prompt": "Write the scene where the Creature enters the empty shepherd's hut, discovers the remnants of a breakfast, eats it, and falls asleep on the straw.",
+    "expected_scene_brief": {
+      "target_timeline": 11.0129,
+      "active_entities": {
+        "characters": ["Frankenstein's Creature"],
+        "locations": ["Shepherd's Hut"],
+        "items": ["Little Bag"]
+      },
+      "continuity_anchors": [
+        "Timeline 11.0128: He discovered open country and a small shepherd's hut."
+      ],
+      "spatial_constraints": "The Creature is located at the Shepherd's Hut. The shepherd has fled.",
+      "stylistic_steering": {
+        "target_tension": 0.3,
+        "tone": "sensory, heavy, focused on hunger, warmth, and relief"
+      }
+    },
+    "expected_output_focus": "The prose should highlight the Creature's sensory discovery of fire/warmth, the taste of simple food, and his physical exhaustion leading to sleep on the straw."
+  },
+  {
+    "id": "TC_003",
+    "use_case": "Lore QA",
+    "timeline_position": 6.0069,
+    "question": "What is the history and current possession status of Elizabeth's letter?",
+    "ground_truth_answer": "The letter was written by Elizabeth from Geneva (Timeline 6.0073). Henry Clerval delivered it to the Narrator at the University of Ingolstadt (Timeline 6.0069), and the Narrator currently possesses the letter (Timeline 6.0069).",
+    "retrieval_query": "Elizabeth's letter possession and history",
+    "target_wiki_sheets": [
+      "wiki/items/Letter_from_Elizabeth.md",
+      "wiki/characters/Elizabeth.md",
+      "wiki/characters/Narrator.md"
+    ]
+  },
+  {
+    "id": "TC_004",
+    "use_case": "Lore QA",
+    "timeline_position": 9.0103,
+    "question": "How did Justine Moritz die, and who was present at her final moments?",
+    "ground_truth_answer": "Justine Moritz was executed on the scaffold (Timeline 8.0102) after being convicted of the murder of William. Prior to her execution, the Narrator and Elizabeth visited her in her prison cell (Timeline 8.0097) to comfort her.",
+    "retrieval_query": "Justine Moritz death execution",
+    "target_wiki_sheets": [
+      "wiki/characters/Justine_Moritz.md",
+      "wiki/locations/Prison_Cell.md",
+      "wiki/locations/Scaffold.md"
+    ]
+  },
+  {
+    "id": "TC_005",
+    "use_case": "Retcon",
+    "timeline_position": 9.0105,
+    "edit_scenario": {
+      "edit_timeline": 3.0039,
+      "original_fact": "Mother died of scarlet fever.",
+      "proposed_retcon": "Mother survived the scarlet fever, remaining alive and residing at the Eastern Shore Country Place."
+    },
+    "expected_conflict_warnings": [
+      {
+        "timeline_position": 5.0058,
+        "description": "Conflict: Victor's nightmare of holding the corpse of his dead mother is logically invalidated if the mother is alive.",
+        "severity": "WARNING"
+      },
+      {
+        "timeline_position": 7.0085,
+        "description": "Conflict: Justine Moritz is arrested after a judge is shown a picture of Victor's mother (implied historical keepsake of the deceased mother). Check if the arrest logic still holds.",
+        "severity": "WARNING"
+      }
+    ]
+  },
+  {
+    "id": "TC_006",
+    "use_case": "Retcon",
+    "timeline_position": 11.0122,
+    "edit_scenario": {
+      "edit_timeline": 7.0077,
+      "original_fact": "William was found dead on the grass.",
+      "proposed_retcon": "William was attacked but survived, suffering minor injuries, and remained at the Narrator's house to recover."
+    },
+    "expected_conflict_warnings": [
+      {
+        "timeline_position": 7.008,
+        "description": "Conflict: Victor's conclusion that the creature murdered William is invalid if William is alive.",
+        "severity": "CRITICAL"
+      },
+      {
+        "timeline_position": 8.009,
+        "description": "Conflict: Justine Moritz is tried and convicted for the murder of William, which is invalid if no murder occurred.",
+        "severity": "CRITICAL"
+      },
+      {
+        "timeline_position": 8.0102,
+        "description": "Conflict: Justine Moritz is executed on the scaffold for the murder of William, which is invalid.",
+        "severity": "CRITICAL"
+      }
+    ]
+  },
+  {
+    "id": "TC_007",
+    "use_case": "Vault Sync",
+    "manual_obsidian_override": {
+      "entity_file": "wiki/characters/Henry_Clerval.md",
+      "frontmatter_updates": {
+        "status": "dead",
+        "last_seen": "[[Ingolstadt_Streets]]"
+      }
+    },
+    "expected_state_propagation": {
+      "query_timeline": 5.0062,
+      "impact_on_prose_gen": "If a user attempts to generate the scene where Victor reunites with Henry Clerval at the Inn, the RAG engine will fetch Clerval's state as 'dead' from the wiki. The pre-writing graph will raise a feasibility alert: 'Reunion is impossible; Henry Clerval is dead in active state.' The Critic node will reject the generation request unless the prompt describes Victor discovering Clerval's corpse."
+    }
+  },
+  {
+    "id": "TC_008",
+    "use_case": "Vault Sync",
+    "manual_obsidian_override": {
+      "entity_file": "wiki/items/Volume_of_Cornelius_Agrippa.md",
+      "frontmatter_updates": {
+        "owner": "[[Father]]",
+        "last_seen": "[[Geneva]]"
+      }
+    },
+    "expected_state_propagation": {
+      "query_timeline": 2.0034,
+      "impact_on_prose_gen": "When Victor searches for Agrippa's books, the RAG state engine resolves the volume's owner as 'Father' rather than 'Narrator'. A generation prompt where Victor reads his own copy of Agrippa will flag a minor warning: 'Victor does not possess the Volume of Cornelius Agrippa; it is owned by Father in Geneva.'"
+    }
+  },
+  {
+    "id": "TC_009",
+    "use_case": "Ideation",
+    "timeline_position": 5.0062,
+    "user_prompt": "Help me outline the next scene where Victor meets Henry Clerval after fleeing the animated creature. Suggest 3 narrative options.",
+    "active_state_constraints": {
+      "Narrator_location": "Ingolstadt Streets",
+      "Henry_Clerval_location": "Inn",
+      "Creature_location": "Fled (apartment empty)"
+    },
+    "suggested_outlines": [
+      {
+        "option": 1,
+        "description": "Victor wanders the streets of Ingolstadt in terror and spots Clerval getting off a carriage at the Inn.",
+        "violation_check": "PASS - Matches the active locations of both characters."
+      },
+      {
+        "option": 2,
+        "description": "Victor takes Clerval to his apartment where the Creature welcomes them with a meal.",
+        "violation_check": "FAIL - The apartment is empty; the creature has already fled (Timeline 5.0064)."
+      },
+      {
+        "option": 3,
+        "description": "Victor hides in the forest near Ingolstadt, where Clerval finds him.",
+        "violation_check": "FAIL - Clerval's active location is the Inn; he has no knowledge of Victor hiding in the forest."
+      }
+    ]
+  },
+  {
+    "id": "TC_010",
+    "use_case": "Ideation",
+    "timeline_position": 10.0116,
+    "user_prompt": "Suggest options for Victor's encounter with the Creature on the glacier. Victor wants to attack the Creature.",
+    "active_state_constraints": {
+      "Narrator_location": "Glacier",
+      "Creature_location": "Glacier",
+      "Elizabeth_location": "Geneva"
+    },
+    "suggested_outlines": [
+      {
+        "option": 1,
+        "description": "Victor rushes at the Creature with fury, but the Creature easily eludes his grasp and invites him to talk in a nearby mountain hut.",
+        "violation_check": "PASS - Matches both characters' active presence on the glacier and the Creature's superior speed."
+      },
+      {
+        "option": 2,
+        "description": "Elizabeth steps in between Victor and the Creature on the glacier to plead for peace.",
+        "violation_check": "FAIL - Elizabeth's active location is Geneva; she cannot be present on the glacier."
+      }
+    ]
+  }
+]

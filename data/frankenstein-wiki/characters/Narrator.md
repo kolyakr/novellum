@@ -1,0 +1,152 @@
+---
+name: Narrator
+occupation: studies electricity and mathematics
+health: wounded
+status: angry
+last_seen: [[Mountain_Hut]]
+possesses: [[All_Works_of_Cornelius_Agrippa]]
+possesses: [[Letter_from_Elizabeth]]
+possesses: [[Volume_of_Cornelius_Agrippa]]
+possesses: [[Volumes_by_Albertus_Magnus]]
+possesses: [[Volumes_by_Paracelsus]]
+allies: ['[[Dr._Krempe]]', '[[Dr._Waldman]]', '[[Elizabeth]]', '[[Guardian_Angel]]', '[[Henry_Clerval]]', '[[Milanese_Noble_Daughter]]']
+---
+
+# Narrator
+
+## Chronology
+- **Timeline 1.0024**: The narrator was born and raised in Geneva.
+- **Timeline 1.0024**: The narrator's father lived in Geneva as a distinguished citizen.
+- **Timeline 1.0026**: Narrator was born in Naples during the family's travels.
+- **Timeline 1.0027**: Mother and Narrator visited a peasant's cottage.
+- **Timeline 1.0028**: Narrator was playing with the Milanese Noble Daughter (Elizabeth Lavenza) in the hall of the country home.
+- **Timeline 2.0029**: Narrator and Milanese Noble Daughter moved from Country Home to the Eastern Shore Country Place.
+- **Timeline 2.003**: Narrator and Milanese Noble Daughter lived in perfect harmony and grew closer over time.
+- **Timeline 2.0032**: Narrator reflected on his violent temper, scientific curiosity, and the comforting presence of Elizabeth in their peaceful home.
+- **Timeline 2.0032**: Narrator referred to Henry Clerval as his friend.
+- **Timeline 2.0033**: Narrator and Father spent a day at an inn due to bad weather.
+- **Timeline 2.0033**: Narrator discovered a volume of Cornelius Agrippa while at the inn.
+- **Timeline 2.0033**: Narrator communicated the discovery to Father.
+- **Timeline 2.0034**: Narrator obtained all works of Cornelius Agrippa
+- **Timeline 2.0034**: Narrator acquired volumes by Paracelsus
+- **Timeline 2.0034**: Narrator acquired volumes by Albertus Magnus
+- **Timeline 2.0035**: The Narrator moved from the Inn to study at the schools in Geneva.
+- **Timeline 2.0036**: A thunderstorm caused an oak tree near the narrator's house to burst into fire and be reduced to a stump.
+- **Timeline 2.0036**: An electricity‑knowledgeable man staying with the narrator began explaining the science of electricity.
+- **Timeline 2.0037**: Narrator began studying electricity and mathematics.
+- **Timeline 2.0037**: Narrator felt guided by a guardian angel.
+- **Timeline 3.0038**: Narrator's parents arranged for him to attend university in Ingolstadt.
+- **Timeline 3.0039**: Mother died after speaking to Elizabeth and the narrator.
+- **Timeline 3.0041**: Henry Clerval spent the last evening with the Narrator.
+- **Timeline 3.0041**: The Narrator, his Father, Henry Clerval, and Elizabeth assembled at the carriage for the Narrator's departure.
+- **Timeline 3.0041**: The Narrator boarded a carriage to travel away to the university.
+- **Timeline 3.0042**: Narrator left his father's house and arrived at the University.
+- **Timeline 3.0042**: Narrator met Dr. Krempe, a professor of natural philosophy.
+- **Timeline 3.0043**: Narrator affirmed Dr. Krempe's critique of the studied alchemical works.
+- **Timeline 3.0044**: Narrator attended Dr. Waldman's first lecture at the University.
+- **Timeline 3.0044**: Dr. Waldman entered the lecture shortly after the Narrator arrived.
+- **Timeline 3.0047**: Narrator visited Dr. Waldman's house and gave Dr. Waldman an account of his former pursuits.
+- **Timeline 3.0048**: The Narrator discussed chemistry with Dr. Waldman, expressed that the lecture removed his prejudices, and requested book recommendations.
+- **Timeline 3.0049**: The Narrator was taken by Dr. Waldman into Dr. Waldman's Laboratory, received a list of requested books, and then left the laboratory.
+- **Timeline 4.005**: Narrator attended lectures at the university.
+- **Timeline 4.005**: Narrator formed an alliance with Dr. Krempe.
+- **Timeline 4.005**: Narrator formed an alliance with Dr. Waldman.
+- **Timeline 4.0051**: Narrator worked hard and made rapid progress in chemistry over two years.
+- **Timeline 4.0051**: Narrator made discoveries that improved chemical instruments, earning admiration at the university.
+- **Timeline 4.0051**: Narrator decided to focus studies on living things and the structure of the human body.
+- **Timeline 4.0052**: Narrator studied death and life in vaults and charnel-houses, leading to the discovery of the cause of life.
+- **Timeline 4.0052**: Narrator developed the ability to bestow life upon lifeless matter.
+- **Timeline 4.0053**: Narrator discovered the ability to bestow life upon lifeless matter.
+- **Timeline 4.0054**: Narrator continued his scientific work, planning and collecting materials to create a gigantic human being.
+- **Timeline 4.0055**: Narrator worked in his workshop located in a room at the top of Dr. Waldman's House.
+- **Timeline 4.0056**: Winter, spring, and summer passed while the Narrator remained absorbed in his work.
+- **Timeline 5.0057**: The Narrator completed his creation and the creature came to life.
+- **Timeline 5.0058**: Narrator rushed out of the laboratory room after animating the creature.
+- **Timeline 5.0058**: Narrator paced his bedroom, fell asleep, and experienced a vivid dream of Elizabeth turning pale.
+- **Timeline 5.0058**: In the dream, Narrator thought he was holding the corpse of his dead mother.
+- **Timeline 5.0059**: Narrator completed his work on a gloomy night in November.
+- **Timeline 5.006**: Narrator saw Frankenstein's Creature in the bedroom of Dr. Waldman's House.
+- **Timeline 5.006**: Narrator escaped down the stairs.
+- **Timeline 5.006**: Narrator took refuge in the courtyard and spent the rest of the night there.
+- **Timeline 5.0061**: The Narrator left the courtyard and walked through the streets of Ingolstadt.
+- **Timeline 5.0061**: The Narrator felt weak and sick with fear.
+- **Timeline 5.0062**: The Narrator arrived at the Inn.
+- **Timeline 5.0062**: The Narrator reunited with Henry Clerval at the Inn.
+- **Timeline 5.0063**: The Narrator welcomed Henry Clerval and they walked together to the University.
+- **Timeline 5.0064**: Narrator and Henry arrived at the University.
+- **Timeline 5.0064**: Narrator asked Henry to wait at the bottom of the stairs while he inspected his apartment.
+- **Timeline 5.0064**: Narrator discovered his apartment empty, confirming that Frankenstein's Creature had fled.
+- **Timeline 5.0065**: The Narrator laughed wildly at breakfast, imagined a specter, struggled, fell, and became lifeless, remaining unconscious for a long time.
+- **Timeline 5.0066**: The Narrator contracted a nervous fever that kept him bedridden for several months.
+- **Timeline 5.0066**: Henry Clerval served as the Narrator's sole nurse during his illness.
+- **Timeline 5.0066**: The Narrator gradually recovered from the fever and regained his health.
+- **Timeline 5.0067**: Narrator expressed gratitude to Henry Clerval and noted a swift recovery from his previous illness.
+- **Timeline 5.0068**: The narrator informs Henry that a letter from his cousin has been waiting at the University.
+- **Timeline 6.0069**: Henry Clerval gave a letter from Elizabeth to the Narrator.
+- **Timeline 6.0069**: The Narrator now possesses the letter from Elizabeth.
+- **Timeline 6.007**: Justine Moritz moved into the Narrator's House.
+- **Timeline 6.0071**: Justine Moritz was received into the narrator's family.
+- **Timeline 6.0072**: Justine Moritz returns to the narrator's house.
+- **Timeline 6.0073**: The Narrator read Elizabeth Lavenza's letter originating from Geneva.
+- **Timeline 6.0073**: The Narrator wrote a reply letter to Elizabeth and his family.
+- **Timeline 6.0073**: The Narrator introduced Henry Clerval to university professors.
+- **Timeline 6.0074**: The Narrator arranged to move into a new room.
+- **Timeline 6.0074**: The Narrator visited Dr. Waldman at Dr. Waldman's House.
+- **Timeline 6.0074**: The Narrator visited Dr. Krempe at the University.
+- **Timeline 6.0074**: The Narrator and Henry Clerval studied Asian languages together at the University.
+- **Timeline 6.0074**: The Narrator and Henry Clerval went on several hiking trips.
+- **Timeline 6.0075**: The Narrator regains full health, crediting Henry Clerval's friendship and support.
+- **Timeline 7.0077**: The Narrator found William dead on the grass.
+- **Timeline 7.0077**: The dead body of William was taken to the Narrator's House.
+- **Timeline 7.0077**: Elizabeth traveled to the Narrator's House and examined William's corpse.
+- **Timeline 7.0079**: Henry Clerval comforts the narrator after reading the tragic letter.
+- **Timeline 7.0079**: The narrator decides to travel to Geneva and calls for a carriage.
+- **Timeline 7.0079**: The narrator departs and arrives in Geneva.
+- **Timeline 7.008**: The narrator spent the night at Secheron.
+- **Timeline 7.008**: The narrator saw Frankenstein's Creature near a tree in Secheron.
+- **Timeline 7.008**: The narrator concluded that the creature murdered his brother William.
+- **Timeline 7.0081**: Frankenstein's Creature passed quickly in front of the Narrator.
+- **Timeline 7.0082**: Narrator traveled to his father's house.
+- **Timeline 7.0083**: The Narrator entered his father's house and went to the library.
+- **Timeline 7.0083**: Ernest arrived and greeted the Narrator.
+- **Timeline 7.0085**: Justine Moritz was arrested after a servant presented a picture of the narrator's mother to a judge.
+- **Timeline 7.0086**: Father entered the house and greeted the narrator.
+- **Timeline 7.0086**: Narrator defended Justine Moritz's innocence.
+- **Timeline 7.0088**: Narrator tells Elizabeth that Justine is innocent and will be found not guilty.
+- **Timeline 8.0089**: Father, Narrator, and Justine Moritz traveled to the Court to attend the trial.
+- **Timeline 8.0096**: Narrator rushed out of the court in agony.
+- **Timeline 8.0096**: Narrator returned to the court the next morning to inquire about the verdict.
+- **Timeline 8.0096**: Officer of the court informed the Narrator that Justine Moritz had been convicted.
+- **Timeline 8.0097**: The Narrator hurried home and told Elizabeth that Justine had been convicted and confessed.
+- **Timeline 8.0097**: Elizabeth decided to visit Justine in prison and asked Victor (the Narrator) to accompany her.
+- **Timeline 8.0097**: Narrator and Elizabeth entered the gloomy prison cell where Justine was handcuffed.
+- **Timeline 8.0098**: Justine Moritz rose, threw herself at Elizabeth's feet, and wept while Elizabeth (the narrator's cousin) comforted her in the prison cell.
+- **Timeline 8.01**: The Narrator retreated to a corner of the prison cell.
+- **Timeline 8.01**: Justine approached the Narrator after seeing him.
+- **Timeline 8.0101**: Narrator expressed feeling responsible for William's death while conversing with Elizabeth and Justine in the prison cell.
+- **Timeline 9.0104**: Father observed Victor's (Narrator's) despair and offered counsel.
+- **Timeline 9.0105**: The narrator retired to the family house at Belrive.
+- **Timeline 9.0105**: The narrator took a boat and spent hours on Lake Como.
+- **Timeline 9.0108**: Elizabeth comforts the narrator, taking his hand.
+- **Timeline 9.0108**: The narrator expresses guilt and feels like a wounded deer.
+- **Timeline 9.0109**: The narrator embarked on a journey to the Valley of Chamonix.
+- **Timeline 9.0109**: The narrator continued onward into the Ravine of Arve.
+- **Timeline 9.011**: The Narrator continued his journey through the Alpine valley, observing mountains, glaciers and Mont Blanc.
+- **Timeline 9.0111**: The Narrator arrived at the village of Chamonix, paid for a room, and fell asleep.
+- **Timeline 10.0112**: Narrator hiked through the valley surrounding Chamonix.
+- **Timeline 10.0112**: Narrator dreamed of mountains during the night.
+- **Timeline 10.0112**: Narrator climbed to the summit of Montanvert.
+- **Timeline 10.0113**: Narrator climbed alone up the mountain path, navigating ravines, avalanches, and mist.
+- **Timeline 10.0114**: Narrator arrived at the top of the glacier.
+- **Timeline 10.0114**: Narrator sat on a rock overlooking the glacier.
+- **Timeline 10.0114**: Narrator descended to the glacier surface.
+- **Timeline 10.0115**: The narrator observed a figure moving rapidly across the glacier.
+- **Timeline 10.0115**: The creature approached the narrator on the glacier.
+- **Timeline 10.0115**: The narrator resolved to engage the creature in mortal combat.
+- **Timeline 10.0116**: Narrator confronts Frankenstein's Creature at the Glacier, expressing fury and hatred.
+- **Timeline 10.0116**: Frankenstein's Creature responds with a threat to kill those dear to the Narrator.
+- **Timeline 10.0117**: Victor Frankenstein (the Narrator) attempted to attack Frankenstein's Creature, but the Creature escaped his grasp.
+- **Timeline 10.012**: Frankenstein's Creature invites the Narrator to his hut on the mountainside.
+- **Timeline 10.012**: The Narrator follows the Creature across the ice.
+- **Timeline 10.0121**: The Narrator and Frankenstein's Creature crossed the ice and entered a mountain hut.
+- **Timeline 10.0121**: The Narrator sat by the fire lit by the Creature.
