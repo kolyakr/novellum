@@ -1,6 +1,6 @@
 # Novellum
 
-**Local-First Agentic Narrative Generation & Memory Engine.** Novellum coordinates a stateful multi-agent network (via **LangGraph**) to generate complex, long-form stories. It bridges creative AI writing (cloud APIs) with a reliable local memory and truth layer (Qdrant temporal indices, BM25s keyword search, and Obsidian markdown vault sync) while enforcing strict chronological safety and world-state consistency.
+**Agentic Narrative Generation & Memory Engine.** Novellum coordinates a stateful multi-agent network (via **LangGraph**) to generate complex, long-form stories. It bridges creative AI writing (cloud APIs) with a reliable local memory and truth layer (Qdrant temporal indices, BM25s keyword search, and Obsidian markdown vault sync) while enforcing strict chronological safety and world-state consistency.
 
 ---
 
