@@ -1,7 +1,7 @@
 ---
 name: Marco
-status: dead
-occupation: sculptor
+status: alive
+last_seen: '[[Square]]'
 ---
 
 # Marco
@@ -18,9 +18,5 @@ AI initialized ALLIED_WITH sheet.
 <!-- ai-sync-end -->
 
 ## Chronology
-- **Timeline 1.0**: Marco, a sculptor, gave a marble figurine to Elena.
-- **Timeline 1.0**: Elena and Marco formed a close bond.
-- **Timeline 1.0**: Alessandro, envoy of the Doria family, arrived in Venice.
-- **Timeline 1.0**: Elena and Marco attempted to flee Venice by boat.
-- **Timeline 1.0**: A storm capsized the boat, resulting in Marco's death.
-- **Timeline 1.0**: Elena survived, returning to Venice with the marble figurine.
+- **Timeline 1.0**: Elena threw her violin over the balcony railing into the sea during the storm
+- **Timeline 1.0**: Marco survived the wave and remained in the town square with his canvas
