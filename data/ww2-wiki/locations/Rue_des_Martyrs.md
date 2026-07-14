@@ -27,3 +27,4 @@ AI initialized LOCATED_IN sheet.
 - **Timeline 3.0**: Sophie Laurent moved from Rue des Martyrs to Pont Neuf
 - **Timeline 3.0**: Captain Dieter von Scholl moved from Café des Violettes to Pont Neuf
 - **Timeline 3.0**: German Soldier left Café des Violettes
+- **Timeline 5.0**: Sophie Laurent retrieved a silver locket on Pont Neuf and kept it in her satchel.

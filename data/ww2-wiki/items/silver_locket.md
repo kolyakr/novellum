@@ -18,3 +18,4 @@ AI initialized POSSESSES sheet.
 <!-- ai-sync-end -->
 
 ## Chronology
+- **Timeline 5.0**: Sophie Laurent retrieved a silver locket on Pont Neuf and kept it in her satchel.
