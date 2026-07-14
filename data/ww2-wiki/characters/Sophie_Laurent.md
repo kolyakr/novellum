@@ -2,7 +2,7 @@
 name: Sophie Laurent
 status: alive
 occupation: spy
-last_seen: "[[Caf\xE9_des_Violettes]]"
+last_seen: '[[Rue_des_Martyrs]]'
 ---
 
 # Sophie Laurent
@@ -23,3 +23,5 @@ AI initialized character sheet.
 - **Timeline 1.0**: Captain Dieter von Scholl arrived, inspected Sophie, then left the Café des Violettes.
 - **Timeline 1.0**: A German soldier continued polishing glasses in the café.
 - **Timeline 1.0**: A violinist played mournfully in the café.
+- **Timeline 2.0**: Created new character René Dubois
+- **Timeline 2.0**: Created new item Map
