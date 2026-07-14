@@ -20,3 +20,4 @@ AI initialized character sheet.
 ## Chronology
 - **Timeline 1.0**: Isabella and Lorenzo appear in the square.
 - **Timeline 1.0**: Lorenzo now holds the canvas previously possessed by Marco.
+- **Timeline 1.0**: Isabella received the underground tunnels map from Marco.
