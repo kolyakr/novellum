@@ -112,7 +112,7 @@ class HybridRetriever:
         Returns:
             List of reranked documents with cross_encoder_score.
         """
-        # 1. Retrieve candidates from both systems
+
         semantic_results = self.semantic.retrieve(
             query=query,
             collection_name=collection_name,
@@ -126,15 +126,15 @@ class HybridRetriever:
             limit=pre_rerank_limit
         )
 
-        # 2. Fuse rankings via RRF
+
         fused_results = self.rerank_with_rrf(lexical_results, semantic_results, k=rrf_k)
         if not fused_results:
             return []
 
-        # 3. Slice top candidates for cross-encoder reranking
+
         candidates = fused_results[:rerank_top_k]
 
-        # 4. Score candidates using the Cross-Encoder reranker
+
         self._ensure_reranker()
         pairs = [(query, doc["payload"].get("text", doc.get("text", ""))) for doc in candidates]
         scores = self.reranker.predict(pairs)
@@ -142,6 +142,6 @@ class HybridRetriever:
         for i, doc in enumerate(candidates):
             doc["cross_encoder_score"] = float(scores[i])
 
-        # 5. Sort by Cross-Encoder score descending and return the top limit
+
         candidates.sort(key=lambda x: x["cross_encoder_score"], reverse=True)
         return candidates[:limit]

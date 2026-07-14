@@ -20,7 +20,7 @@ class SemanticRetriever:
         """
         self.client = qdrant_client.QdrantClient(path=str(db_path))
         self.model = SentenceTransformer(model_name)
-        # Fetch embedding dimension from the model
+
         self.vector_dim = self.model.get_embedding_dimension()
 
     def generate_embedding(self, text: str) -> List[float]:
@@ -41,7 +41,7 @@ class SemanticRetriever:
             self.client.get_collection(collection_name=collection_name)
             return True
         except Exception:
-            # Collection is missing, create it
+
             self.client.create_collection(
                 collection_name=collection_name,
                 vectors_config=models.VectorParams(
@@ -64,6 +64,7 @@ class SemanticRetriever:
         Returns:
             List of dictionaries representing retrieved ScoredPoints.
         """
+        self.ensure_collection(collection_name)
         query_vector = self.generate_embedding(query)
         
         query_filter = None

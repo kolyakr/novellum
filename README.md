@@ -1,22 +1,34 @@
-# Novellum: Local-First Agentic Narrative Generation & Memory Engine
+# Novellum
 
-Novellum is an advanced, local-first narrative generation system that coordinates a stateful multi-agent network (via **LangGraph**) to write complex stories. It bridges creative AI writing (cloud APIs) with a reliable memory/truth layer (local databases & files) while enforcing strict chronological safety and world-state consistency.
+**Local-First Agentic Narrative Generation & Memory Engine.** Novellum coordinates a stateful multi-agent network (via **LangGraph**) to generate complex, long-form stories. It bridges creative AI writing (cloud APIs) with a reliable local memory and truth layer (Qdrant temporal indices, BM25s keyword search, and Obsidian markdown vault sync) while enforcing strict chronological safety and world-state consistency.
 
 ---
 
-## Project Architecture & Concepts
+## What it does
 
-Unlike monolithic LLM writers, Novellum separates creative generation from memory:
-1. **Creative Layer**: Generates prose and outlines using advanced cloud LLM APIs (e.g. Anthropic, Groq, OpenAI).
-2. **Memory & State Layer**: Stores narrative history, character dossiers, location descriptions, and items in local storage:
-   - **Vector Database (Qdrant)**: Stores chunked narrative prose for dense semantic search.
-   - **Lexical Search (BM25s)**: Tracks keyword matches for factual lore verification.
-   - **Obsidian Vault**: Stores human-readable, AI-synchronized entities (characters, items, locations) in Markdown format with structured YAML metadata and chronology event lists.
-3. **Verification Loop**: LangGraph agents reconcile narrative drafts against the world state, raising contradictions to a Critic Agent if characters try to teleport, use items they do not own, or violate past events.
+1. **Ingest / Prompt** — The writer submits a narrative instruction, selecting the active chapter, target tension, timeline coordinate (e.g. 1.0, 2.0), and co-located characters.
+2. **Temporal Retrieve** — A hybrid retriever queries local Qdrant (dense vectors) and BM25s (lexical keywords) index stores, enforcing a strict chronological gate (`timeline_position <= T_current`) to prevent temporal leaks (future plot points spoiling past context).
+3. **Draft & Reconcile** — The writing agent drafts prose based on the context brief. A Llama-based **State Extractor** extracts structured world-state changes (JSON differentials mapping new events, properties, and relationships).
+4. **Audit Loop** — The reconciler runs strict constraint checks on the extracted state (e.g. travel feasibility, item possession, character mortality) and feeds any contradictions to a **Critic Agent** for target rewrites.
+5. **Sync & Commit** — Verified scenes are committed to the Qdrant semantic index, and changes are synchronized as human-readable Obsidian-style markdown sheets with frontmatter metadata, AI zones, and chronology logs.
+
+---
+
+## Why it exists
+
+- **Local-First State** — Replaces heavy graph databases (like Neo4j) with a local Obsidian markdown vault. Diffs are spliced into AI-controlled markdown zones, maintaining clean separations from protected user notes.
+- **Chronological Gating** — Vector search and keyword indices are temporally filtered so that characters and agents remain completely unaware of subsequent chapters and plot points.
+- **Logical Physics** — Prevents narrative errors (e.g. characters teleporting instantly across cities, carrying items they don't own, or reviving the dead) by validating state transitions prior to commit.
+
+---
+
+## Architecture (diagram)
+
+End-to-end multi-agent flow from **Writer Prompt** through **Gated Hybrid RAG**, **Write-Critic-Reconciler loop**, and **Markdown/Vector DB commit**:
 
 ```mermaid
 graph TD
-    User([Writer Input]) -->|Prompt & Chapter Bookmark| Backend[FastAPI Backend]
+    User([Writer Input]) -->|Prompt & Chapter Bookmark| Backend[FastAPI Backend / CLI]
     Backend -->|Initialize AgentState| Retriever[Retriever Agent]
     
     subgraph Memory Retrieval
@@ -46,73 +58,90 @@ graph TD
 
 ---
 
-## What Has Been Done So Far
+## Key functionality
 
-### 1. Hybrid Chrono-Gated Retrieval Engine (`core/retrieval/`)
-A fully-featured hybrid retriever has been designed and implemented in the codebase:
-* **Semantic Retriever ([semantic.py](file:///Users/nickol/My%20Fucking%20Stuff/machine%20learning/code/novellum/core/retrieval/semantic.py))**: Manages dense vector search using a local `SentenceTransformer` embedding model (`BAAI/bge-large-zh-v1.5`) and a local Qdrant database. Implements **chronological gating** via a metadata range filter (`timeline_position <= T_current`) to prevent temporal leaks (spoilers from future chapters).
-* **Lexical Retriever ([lexical.py](file:///Users/nickol/My%20Fucking%20Stuff/machine%20learning/code/novellum/core/retrieval/lexical.py))**: Implements sparse keyword matching using `bm25s` and PyStemmer. Supports two temporal modes:
-  1. *Pre-built Index Mode*: Queries a global index and filters results post-retrieval.
-  2. *Dynamic Index Mode*: Builds a temporary index on-the-fly from a chronologically-filtered corpus subset.
-* **Hybrid Fusion ([fusion.py](file:///Users/nickol/My%20Fucking%20Stuff/machine%20learning/code/novellum/core/retrieval/fusion.py))**: Combines semantic and lexical retrieval candidates using **Reciprocal Rank Fusion (RRF)**, then reranks candidates using a Cross-Encoder model (`cross-encoder/ms-marco-MiniLM-L6-v2`) to supply the top 3–5 most relevant snippets to the writing agent.
-
-### 2. Prototyping & Pipeline Design (`notebooks/`)
-Isolated prototyping stages have been implemented inside 7 Jupyter Notebooks:
-* **[creating_agentic_wiki.ipynb](file:///Users/nickol/My%20Fucking%20Stuff/machine%20learning/code/novellum/notebooks/creating_agentic_wiki.ipynb)**: Reconstructs a local Obsidian-style markdown directory structure (`data/frankenstein-wiki/`) by parsing logs. Automatically generates character sheets, locations, items, YAML frontmatter attributes, and chronology logs.
-* **[semantic_retrieval.ipynb](file:///Users/nickol/My%20Fucking%20Stuff/machine%20learning/code/novellum/notebooks/semantic_retrieval.ipynb)**: Prototypes dense vector search, collection creation, and chronological filtering in Qdrant.
-* **[lexical_word_match.ipynb](file:///Users/nickol/My%20Fucking%20Stuff/machine%20learning/code/novellum/notebooks/lexical_word_match.ipynb)**: Implements and benchmarks keyword search using `bm25s` with stemmer support and temporal gating.
-* **[reranker.ipynb](file:///Users/nickol/My%20Fucking%20Stuff/machine%20learning/code/novellum/notebooks/reranker.ipynb)**: Combines dense and lexical lists through RRF and performs Cross-Encoder reranking experiments.
-* **[pre_writing_stage.ipynb](file:///Users/nickol/My%20Fucking%20Stuff/machine%20learning/code/novellum/notebooks/pre_writing_stage.ipynb)**: Implements the **Lore Researcher Agent** loop in LangGraph. Configures tool definitions (`read_wiki_sheet`, `retrieve_hybrid_context`, `list_wiki_sheets`) and thinking-first LLM reasoning to produce structured scene briefs.
-* **[rag_benchmark_creation.ipynb](file:///Users/nickol/My%20Fucking%20Stuff/machine%20learning/code/novellum/notebooks/rag_benchmark_creation.ipynb)**: Automates the chunking of the *Frankenstein* novel, queries Groq API models to produce question-answer evaluation tuples, and creates annotated datasets.
-* **[agentic_wiki_benchmark.ipynb](file:///Users/nickol/My%20Fucking%20Stuff/machine%20learning/code/novellum/notebooks/agentic_wiki_benchmark.ipynb)**: Evaluates state extractor models (e.g. Llama-3.3-70B on Groq) on parsing narratives into structured JSON updates while enforcing alias resolution rules.
+| Area                    | What you get                                                                                                                                                                                                                                          |
+| :---------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Interactive Studio**  | Reddit-style web application dashboard where you can browse the home feed, view chronology logs, edit directory sheets, and trigger new chapter drafts ([`frontend/src/app/page.tsx`](frontend/src/app/page.tsx)).                                    |
+| **Multi-Agent Graph**   | LangGraph orchestration network defining classifier, researcher, writer, critic, and commit nodes ([`core/graph.py`](core/graph.py)).                                                                                                                 |
+| **Hybrid Retriever**    | Combines dense Qdrant vector search (`BAAI/bge-large-zh-v1.5`) and sparse BM25s matching with a Cross-Encoder reranker (`cross-encoder/ms-marco-MiniLM-L6-v2`), implementing range-gated temporal constraints ([`core/retrieval/`](core/retrieval/)). |
+| **Obsidian Vault Sync** | Regex-based zone-splicing parser to read/write structured YAML frontmatter, protect author notes, and append AI chronological logs ([`core/obsidian_sync.py`](core/obsidian_sync.py)).                                                                |
+| **State Extractor**     | Llama 3 API connector utilizing structured JSON outputs to parse narratives into relational events, property sets, and predicate updates ([`core/state_extractor.py`](core/state_extractor.py)).                                                      |
+| **API Backend**         | FastAPI backend exposing Rest API endpoints for chapter generation, lore querying, and cascading retcons ([`core/api.py`](core/api.py)).                                                                                                              |
 
 ---
 
-## Codebase File Map
+## Tech stack
 
-```
-/
-├── core/
-│   └── retrieval/              # Production hybrid retrieval code
-│       ├── __init__.py
-│       ├── semantic.py         # Qdrant dense vector index wrapper
-│       ├── lexical.py          # BM25s keyword index wrapper
-│       └── fusion.py           # Reciprocal Rank Fusion & Cross-Encoder reranker
-├── data/
-│   ├── frankenstein-wiki/      # Local Obsidian Vault (generated)
-│   │   ├── characters/
-│   │   ├── locations/
-│   │   └── items/
-│   ├── Frankenstein.pdf        # Raw story asset
-│   └── *.jsonl                 # Log files and evaluation datasets
-├── db/                         # Local database folder
-│   ├── qdrant.db/
-│   └── bm25_db/
-├── notebooks/                  # Stage-by-stage prototyping notebooks
-│   ├── creating_agentic_wiki.ipynb
-│   ├── semantic_retrieval.ipynb
-│   ├── lexical_word_match.ipynb
-│   ├── reranker.ipynb
-│   ├── pre_writing_stage.ipynb
-│   ├── rag_benchmark_creation.ipynb
-│   └── agentic_wiki_benchmark.ipynb
-├── pyproject.toml              # Dependencies managed by uv / pip
-└── README.md                   # Project overview & roadmap (this file)
-```
+| Layer             | Choices                                                                    |
+| :---------------- | :------------------------------------------------------------------------- |
+| **Orchestration** | LangGraph, LangChain Core                                                  |
+| **Models**        | Groq API (`openai/gpt-oss-120b`, `qwen/qwen3.6-27b`)                       |
+| **Databases**     | Qdrant (Temporal Vector DB), bm25s (Lexical search)                        |
+| **Frontend**      | Next.js (TypeScript, React hooks), CSS Modules (Sleek Reddit-style design) |
+| **Backend**       | Python 3.12+, FastAPI, Uvicorn, Pydantic v2                                |
+| **Wiki Vault**    | Local Markdown-as-State (Obsidian API compliant)                           |
 
 ---
 
-## Roadmap & Current Status
+## Local setup
 
-* **Stage 1: Obsidian Markdown Splicing** — **COMPLETED**
-  - Designed the regex-based zone extractor parser separating user-protected author blocks from AI-written dossiers.
-* **Stage 2: Database Schema & Hybrid RAG** — **IN PROGRESS**
-  - Structured local indices (Qdrant & BM25) and implemented the production code for chronologically gated hybrid search (`core/retrieval/`).
-* **Stage 3: Cloud LLM API Client Integration** — **PENDING**
-  - Planned setup for connection handling and structured model outputs using Pydantic schemas.
-* **Stage 4: State Extractor API Integration** — **PENDING**
-  - Planned design of Groq/Llama-based state extraction prompting and API pipelines.
-* **Stage 5: LangGraph Agent Orchestration** — **PENDING**
-  - Integrating stage 1–4 components into the final multi-agent loop graph.
-* **Stage 6: FastAPI Backend & UI Wrapper** — **PENDING**
-  - Exposing writing orchestrations as REST API routes and building a frontend control interface.
+### 1. Prerequisites
+- **Python** 3.12+ (managed via virtualenv or conda)
+- **Node.js** + npm (for the Next.js React frontend)
+- **Groq API Key** (set as `GROQ_API_KEY` in your environment or `.env` file)
+
+### 2. Install dependencies
+Clone the repository and run dependencies installer:
+```bash
+git clone https://github.com/kolyakr/novellum.git
+cd novellum
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt # or manage via uv/pip install
+```
+
+### 3. Configure environment
+Configure your path settings and credentials in `.env` (copy from `.env.example` if available):
+```env
+GROQ_API_KEY=your_groq_api_key_here
+PATH_TO_STATE_STORE=/Users/nickol/My Fucking Stuff/machine learning/code/novellum/data/agentic_wiki_responses.jsonl
+WIKI_ROOT_DIR=/Users/nickol/My Fucking Stuff/machine learning/code/novellum/data/frankenstein-wiki
+DB_PATH=/Users/nickol/My Fucking Stuff/machine learning/code/novellum/db/qdrant.db
+COLLECTION_NAME=frankenstein
+LEXICAL_INDEX_DIR=/Users/nickol/My Fucking Stuff/machine learning/code/novellum/db/bm25_db/frankenstein_index_bm25
+```
+
+### 4. Run the Web Application
+Launch both the FastAPI REST backend and the Next.js web frontend using the single unified process launcher:
+```bash
+.venv/bin/python run_app.py
+```
+Open **[http://localhost:3000](http://localhost:3000)** in your browser.
+
+---
+
+## Repository layout
+
+| Path                                 | Role                                                                                         |
+| :----------------------------------- | :------------------------------------------------------------------------------------------- |
+| [`core/`](core/)                     | Core narrative modules: graph topology, state extractors, and zone splicers.                 |
+| [`core/retrieval/`](core/retrieval/) | Range-gated temporal hybrid search engine (Qdrant semantic + BM25s lexical + Cross-Encoder). |
+| [`frontend/`](frontend/)             | Next.js source code (dashboard pages, styling systems, client-side views).                   |
+| [`data/`](data/)                     | Output databases, story outputs, Obsidian wikis, and JSONL state response logs.              |
+| [`db/`](db/)                         | SQLite, Qdrant, and BM25 local databases.                                                    |
+| [`run_app.py`](run_app.py)           | Unified backend/frontend process launcher.                                                   |
+
+---
+
+## Acknowledgements
+
+Built on top of **LangGraph**, **FastAPI**, **Next.js**, **Qdrant**, and **bm25s**.
+
+---
+
+## License
+
+This project is licensed under the **MIT License** — see [`LICENSE`](LICENSE).
+
+Copyright © 2026 @kolyakr.

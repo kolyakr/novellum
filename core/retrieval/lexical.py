@@ -30,7 +30,7 @@ class LexicalRetriever:
             docs: List of dicts, each must contain 'text' and 'timeline_position'.
         """
         self.corpus = docs
-        self.retriever = None  # Reset index as corpus has changed
+        self.retriever = None
 
     def sync_from_vector_store(self, semantic_retriever: SemanticRetriever, collection_name: str):
         """
@@ -65,7 +65,7 @@ class LexicalRetriever:
                     "timeline_position": payload["timeline_position"],
                     "payload": payload
                 })
-        self.retriever = None  # Reset index as corpus has changed
+        self.retriever = None
 
     def index(self):
         """
@@ -138,8 +138,8 @@ class LexicalRetriever:
                         break
             return retrieved_results
 
-        # Fallback to dynamic subset indexing
-        # Filter docs prior to the timeline limit
+
+
         filtered_docs = [
             doc for doc in self.corpus
             if timeline_limit is None or doc.get("timeline_position", 0.0) <= timeline_limit
@@ -148,18 +148,18 @@ class LexicalRetriever:
         if not filtered_docs:
             return []
 
-        # Tokenize the filtered corpus
+
         corpus_texts = [doc["text"] for doc in filtered_docs]
         corpus_tokens = bm25s.tokenize(corpus_texts, stopwords="en", stemmer=self.stemmer)
 
-        # Build dynamic BM25 index on the subset
+
         retriever = bm25s.BM25()
         retriever.index(corpus_tokens)
 
-        # Tokenize search query
+
         query_tokens = bm25s.tokenize(query, stemmer=self.stemmer)
 
-        # Retrieve matches
+
         k = min(limit, len(filtered_docs))
         results, scores = retriever.retrieve(query_tokens, k=k)
 
