@@ -1,7 +1,7 @@
 ---
 name: "Ren\xE9 Dubois"
 status: alive
-last_seen: "[[Caf\xE9_des_Violettes]]"
+last_seen: '[[Pont_Neuf]]'
 allies:
 - '[[Sophie_Laurent]]'
 ---

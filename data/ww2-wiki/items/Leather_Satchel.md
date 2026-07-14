@@ -1,7 +1,7 @@
 ---
 name: Leather Satchel
 status: intact
-owner: '[[Sophie_Laurent]]'
+owner: "[[Ren\xE9_Dubois]]"
 ---
 
 # Leather Satchel
