@@ -2,7 +2,7 @@
 name: Sophie Laurent
 status: alive
 occupation: spy
-last_seen: '[[Pont_Neuf]]'
+last_seen: '[[Rue_des_Martyrs]]'
 ---
 
 # Sophie Laurent
