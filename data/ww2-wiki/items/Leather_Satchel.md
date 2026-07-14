@@ -1,10 +1,10 @@
 ---
 name: Leather Satchel
 status: intact
-owner: '[[Sophie]]'
+owner: '[[Sophie_Laurent]]'
 ---
 
-# Leather Satchel
+# leather satchel
 AI initialized POSSESSES sheet.
 
 ## Author Notes [PROTECTED]
