@@ -24,3 +24,7 @@ AI initialized character sheet.
 - **Timeline 1.0**: A violinist played mournfully in the café.
 - **Timeline 2.0**: Created new character René Dubois
 - **Timeline 2.0**: Created new item Map
+- **Timeline 3.0**: Sophie Laurent acquired the Resistance Plans document
+- **Timeline 3.0**: Sophie Laurent moved from Rue des Martyrs to Pont Neuf
+- **Timeline 3.0**: Captain Dieter von Scholl moved from Café des Violettes to Pont Neuf
+- **Timeline 3.0**: German Soldier left Café des Violettes

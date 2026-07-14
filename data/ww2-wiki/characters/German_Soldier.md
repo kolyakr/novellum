@@ -1,7 +1,7 @@
 ---
 name: German Soldier
 status: alive
-last_seen: "[[Caf\xE9_des_Violettes]]"
+last_seen: null
 ---
 
 # German Soldier
@@ -22,3 +22,7 @@ AI initialized character sheet.
 - **Timeline 1.0**: Captain Dieter von Scholl arrived, inspected Sophie, then left the Café des Violettes.
 - **Timeline 1.0**: A German soldier continued polishing glasses in the café.
 - **Timeline 1.0**: A violinist played mournfully in the café.
+- **Timeline 3.0**: Sophie Laurent acquired the Resistance Plans document
+- **Timeline 3.0**: Sophie Laurent moved from Rue des Martyrs to Pont Neuf
+- **Timeline 3.0**: Captain Dieter von Scholl moved from Café des Violettes to Pont Neuf
+- **Timeline 3.0**: German Soldier left Café des Violettes
